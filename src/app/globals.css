@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-coffee: #412e27;
+  --color-coffee-deep: #32221c;
+  --color-gold: #c3a07f;
+  --color-gold-light: #d6bb9f;
+  --color-stone: #e9e7e1;
+  --color-ivory: #fffff6;
+  --font-display: var(--font-philosopher), "Trebuchet MS", sans-serif;
+  --font-text: var(--font-garamond), Garamond, Georgia, serif;
+  --spacing-tile: clamp(20px, 2.6vw, 52px);
+  --ease-open: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:root {
+  --header-h: 68px;
+  --footer-h: 10.5rem;
+  --nav-size: 1.125rem;
+  /* Breathing space between two sections. Each section holds half of it above and half below. */
+  --section-gap: clamp(48px, 7svh, 88px);
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 4.75rem; }
+}
+/* On large screens everything grows with the tiles. */
+@media (min-width: 1536px) {
+  html { font-size: clamp(16px, 1.04vw, 26px); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--color-coffee-deep); scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  body { background: var(--color-ivory); color: var(--color-coffee); font-family: var(--font-text); font-size: 1.1875rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, [role="tab"], input { touch-action: manipulation; -webkit-tap-highlight-color: rgb(195 160 127 / 0.35); }
+  button, [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-coffee); }
+}
+
+@layer components {
+  .h-xl { font-size: clamp(2.5rem, min(4.9vw, 8.6vh), 4.75rem); line-height: 1.02; letter-spacing: -0.015em; }
+  .h-lg { font-size: clamp(2.1rem, min(3.5vw, 6.2vh), 3.3rem); letter-spacing: -0.01em; }
+  .h-md { font-size: clamp(1.55rem, 2.1vw, 2rem); }
+  /* The page is a mosaic: every tile is set with a 5px joint, and every section is one screen.
+     The space between sections is inside the frame, so a menu click lands with even space above and below. */
+  .frame { position: relative; display: grid; gap: 5px; padding: calc(var(--section-gap) / 2) 5px; background: var(--color-ivory); overflow: clip; }
+  .frame:first-child { padding-top: 5px; }
+  .tile { position: relative; min-width: 0; padding: var(--spacing-tile); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem;
+    padding: 0.6rem 1.6rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.2;
+    transition: background-color 0.25s, color 0.25s, transform 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--color-gold); color: var(--color-coffee); }
+  .btn-gold:hover { background: var(--color-ivory); }
+  .btn-coffee { background: var(--color-coffee); color: var(--color-ivory); }
+  .btn-coffee:hover { background: var(--color-coffee-deep); color: var(--color-gold-light); }
+  .btn-line { border: 1px solid currentColor; }
+  .btn-line:hover { background: var(--color-coffee); color: var(--color-ivory); border-color: var(--color-coffee); }
+  .btn .petals, .link .petals { transition: transform 0.6s var(--ease-open); }
+  .btn:hover .petals, .link:hover .petals { transform: rotate(60deg); }
+  .link {
+    display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-family: var(--font-display); font-size: 1.125rem;
+  }
+  .link span { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 1px) / 100% 1px no-repeat; transition: background-size 0.35s var(--ease-open); }
+  .link:hover span { background-size: 0% 1px; background-position: 100% calc(100% - 1px); }
+  .field {
+    display: block; width: 100%; min-height: 3.625rem; padding: 0.45rem 0.9rem; text-align: left; line-height: 1.3;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent); transition: border-color 0.2s, background-color 0.2s;
+  }
+  .field:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
+  /* The opening hours are solid beams, 14px deep. */
+  .beam { transform-style: preserve-3d; transform-origin: 0 50%; transform: rotateX(-32deg); --front: var(--color-gold); --top: #e2c8ac; --end: #8f6f53; }
+  .beam-shut { --front: #7d6251; --top: #977964; --end: #5c463b; }
+  .beam i { position: absolute; transition: background-color 0.5s; }
+  .beam i:nth-child(1) { inset: 0; background: var(--front); transform: translateZ(7px); }
+  .beam i:nth-child(2) { left: 0; right: 0; top: -7px; height: 14px; background: var(--top); transform: rotateX(90deg); }
+  .beam i:nth-child(3), .beam i:nth-child(4) { top: 0; bottom: 0; width: 14px; background: var(--end); }
+  .beam i:nth-child(3) { left: -7px; transform: rotateY(-90deg); }
+  .beam i:nth-child(4) { right: -7px; transform: rotateY(90deg); }
+  @media (min-width: 1024px) {
+    /* One screen each, but never shorter than their text. */
+    .frame { height: max(40rem, 100svh - var(--header-h)); }
+    /* The last section and the footer share one screen. */
+    .frame-last { height: max(29rem, 100svh - var(--header-h) - var(--footer-h)); }
+  }
+}
+
+dialog { margin: auto; max-width: none; max-height: none; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(33 22 18 / 0.78); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto !important; }
+}

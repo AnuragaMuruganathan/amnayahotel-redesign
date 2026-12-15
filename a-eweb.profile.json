@@ -1,0 +1,56 @@
+{
+  "site": "amnayahotel",
+  "originalUrl": "https://www.amnayahotel.com/kuta",
+  "originalDomain": "amnayahotel.com",
+  "siteType": "single-page",
+  "industry": "hotel",
+  "fonts": {
+    "logoFont": "Philosopher",
+    "allowed": [
+      "Philosopher",
+      "EB Garamond"
+    ],
+    "maxFamilies": 2
+  },
+  "colours": {
+    "brand": [
+      "#412e27",
+      "#c3a07f"
+    ],
+    "maxBrandColours": 2
+  },
+  "header": {
+    "behaviour": "sticky",
+    "navMinPx": 16
+  },
+  "layout": {
+    "maxSideMarginPx": 64,
+    "maxSectionPaddingPx": 96,
+    "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true,
+    "sectionsFitOneScreen": true
+  },
+  "motion": {
+    "scrollAnimations": "rich",
+    "allowPinnedSections": false,
+    "allowCursorEffects": false
+  },
+  "design": {
+    "primary": "#12 Organic Modernism",
+    "supporting": [
+      "#82 Geometric Minimalism"
+    ],
+    "layout": [
+      "#62",
+      "#64"
+    ],
+    "interaction": [
+      "#73"
+    ]
+  },
+  "notes": [
+    "Two families because the client's own site pairs Philosopher with a Garamond.",
+    "Client rule Dec 2026: spacing between tiles and photos is 5px at most. Later change: sections need breathing space between them (--section-gap, 48 to 88px). No play/pause button, no slide numbers.",
+    "Single page. The multi-page version is archived in _source/multi-page-site."
+  ]
+}

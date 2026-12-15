@@ -1,0 +1,16 @@
+{
+  "site": "amnayahotel",
+  "url": "https://www.amnayahotel.com/kuta",
+  "folder": "D:/AAA/amnayahotel",
+  "industry": "hotel",
+  "date": "2026-12-15",
+  "style": { "primary": "#12 Organic Modernism", "supporting": ["#82 Geometric Minimalism"], "layout": ["#62 Asymmetric Grid Design", "#64 Full-Bleed Image Design"], "interaction": ["#73 Morphing UI"] },
+  "fonts": ["Philosopher", "EB Garamond"],
+  "palette": ["#412e27", "#c3a07f", "#e9e7e1", "#fffff6"],
+  "hero": "coffee-brown booking panel that dissolves through a perforated six-petal lattice screen into the full-height pool photo",
+  "sections": ["lattice-screen hero with booking", "team photo with name meaning and review scores", "room switcher with lattice transition", "megibung table and spa pair", "brand map with distances", "questions", "photo strip closing with footer"],
+  "motifs": ["six-petal lattice screen from the brand divider, pool mosaic and Sukun mural wall"],
+  "components": ["LatticeScreen", "RoomSwitcher", "RoomScale", "BookingForm", "ServiceDirectory"],
+  "header": "coffee bar, reveals on scroll up, logo left, menu and book right",
+  "footer": "compact coffee footer in four columns"
+}
